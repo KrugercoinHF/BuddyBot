@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "KrugercoinHF/BuddyBot",
+  "default_branch": "main",
+  "buddyeco_contract": {
+    "repository": "KrugercoinHF/BuddyEco",
+    "version": "1.2.0",
+    "role": "canonical release-evidence policy reference"
+  },
+  "evidence": {
+    "candidate_sha_required": true,
+    "minimum_distinct_approvals": 2,
+    "exclude_pull_request_author": true,
+    "maximum_age_hours": 24,
+    "required_checks": [
+      "build-and-test (22.x)",
+      "Workers Builds: buddybot"
+    ],
+    "baseline_ci_checks": [
+      "build-and-test (22.x)",
+      "Workers Builds: buddybot"
+    ],
+    "no_cross_run_evidence_mixing": true,
+    "fail_closed_on_missing_or_stale_evidence": true,
+    "check_apps": {
+      "build-and-test (22.x)": "github-actions",
+      "Workers Builds: buddybot": "cloudflare-workers-and-pages"
+    },
+    "check_groups": [
+      [
+        "build-and-test (22.x)"
+      ],
+      [
+        "Workers Builds: buddybot"
+      ]
+    ]
+  },
+  "permissions": {
+    "github_token": "read-only",
+    "contents": "read",
+    "actions": "read",
+    "checks": "read",
+    "pull_requests": "read"
+  },
+  "automation": {
+    "auto_merge": false,
+    "production_deploy": false,
+    "approval_gateway_activation": false
+  }
+}
